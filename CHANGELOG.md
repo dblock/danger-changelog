@@ -4,6 +4,7 @@
 
 * [#86](https://github.com/dblock/danger-changelog/pull/86): Updated development dependencies, rake 13.4.2 and listen 3.10.1 - [@dblock](https://github.com/dblock).
 * [#87](https://github.com/dblock/danger-changelog/pull/87): Upgraded actions/checkout to v7.0.1 - [@dblock](https://github.com/dblock).
+* [#88](https://github.com/dblock/danger-changelog/pull/88): Upgraded numbata/danger-pr-comment workflows to v0.2.0 - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 0.10.1 (2026-10-23)
