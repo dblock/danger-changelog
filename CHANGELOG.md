@@ -2,6 +2,7 @@
 
 ### 0.10.2 (Next)
 
+* [#86](https://github.com/dblock/danger-changelog/pull/86): Updated development dependencies, rake 13.4.2 and listen 3.10.1 - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 0.10.1 (2026-10-23)
