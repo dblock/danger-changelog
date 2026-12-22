@@ -9,6 +9,7 @@
 * [#91](https://github.com/dblock/danger-changelog/pull/91): Report link text which doesn't match its URL by default, a breaking change that `check_links = false` turns off - [@dblock](https://github.com/dblock).
 * [#92](https://github.com/dblock/danger-changelog/pull/92): Documented that link existence, spelling and issue numbers in descriptions are not checked - [@dblock](https://github.com/dblock).
 * [#94](https://github.com/dblock/danger-changelog/pull/94): Release from GitHub Actions with [ruby-gem-release](https://github.com/dblock/ruby-gem-release) and RubyGems trusted publishing - [@dblock](https://github.com/dblock).
+* [#96](https://github.com/dblock/danger-changelog/pull/96): Replaced ruby-grape-danger with [danger-pr-comment](https://github.com/danger/danger-pr-comment) and moved this repository's Danger checks into its `Dangerfile` - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 0.10.1 (2026-10-23)
