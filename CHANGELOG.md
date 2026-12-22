@@ -1,5 +1,9 @@
 ## Changelog
 
+### 1.0.1 (Next)
+
+* Your contribution here.
+
 ### 1.0.0 (2026-12-22)
 
 * [#86](https://github.com/dblock/danger-changelog/pull/86): Updated development dependencies, rake 13.4.2 and listen 3.10.1 - [@dblock](https://github.com/dblock).
