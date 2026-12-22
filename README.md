@@ -26,6 +26,7 @@ A plugin for [danger.systems](https://danger.systems) that obsessive-compulsivel
   - [changelog.check!](#changelogcheck)
     - [changelog.have_you_updated_changelog?](#changeloghave_you_updated_changelog)
     - [changelog.is_changelog_format_correct?](#changelogis_changelog_format_correct)
+- [What Isn’t Checked](#what-isnt-checked)
 - [Contributing](#contributing)
 - [Copyright](#copyright)
 
@@ -248,6 +249,14 @@ changelog.is_changelog_format_correct?(filename: 'CHANGES.md', format: :keep_a_c
 The change predicates `changelog_changes?` and `file_changes?` accept the same keywords, for example `changelog.changelog_changes?(filename: 'CHANGES.md')`.
 
 ![](images/is_changelog_format_correct.png)
+
+## What Isn't Checked
+
+Some checks are better done by other tools, or depend on a project's own conventions.
+
+* **Whether links resolve.** Private repositories, authentication and rate limits make network requests an unreliable way to fail a pull request. Run a link checker, such as [ruby-link-checker](https://github.com/dblock/ruby-link-checker), as a separate job. [`check_links`](#changelogcheck_links) compares link text with URLs without using the network.
+* **Spelling and grammar.** Use [rubocop-spellcheck](https://github.com/dblock/rubocop-spellcheck), a RuboCop plugin that also checks Markdown files such as the changelog, with your project's own vocabulary. It doesn't check grammar.
+* **Issue numbers in a description.** Mentioning `#123` in a sentence is often intentional, so only the links before the description are validated. A project that wants a different convention can add its own rule to its `Dangerfile`.
 
 ## Contributing
 
