@@ -21,6 +21,11 @@ describe Danger::Changelog::Parsers::IntrideaFormat do
     expect(result.good?).to be true
   end
 
+  it 'accepts security advisory references' do
+    result = parse("* [GHSA-65gq-6f99-pp43]: Fix issue - [@dblock].\n\n[GHSA-65gq-6f99-pp43]: https://github.com/advisories/GHSA-65gq-6f99-pp43\n[@dblock]: #{author_url}\n")
+    expect(result.good?).to be true
+  end
+
   it 'accepts full and collapsed references mixed with inline links' do
     result = parse("* [#1][pr]: Fix issue - [@dblock][].\n* Fix again - [@dblock](#{author_url}).\n\n[pr]: #{pr_url}\n[@dblock]: #{author_url}\n")
     expect(result.good?).to be true

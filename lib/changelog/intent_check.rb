@@ -44,7 +44,7 @@ module Danger
           next if source == @config.placeholder_line
 
           expanded, = @references.resolve(source.sub(/\A- /, '* '))
-          description = expanded.sub(/^[*-]\s+/, '').sub(/\A#{ChangelogEntryLine::PR_LINK}:\s*/, '')
+          description = expanded.sub(/^[*-]\s+/, '').sub(/\A#{ChangelogEntryLine::LEADING_LINK}:\s*/, '')
           word = description[/\A\p{L}+/]
           next [number, "Start the description with an allowed intent word: #{@config.intent_words.join(', ')}."] unless @config.intent_words.include?(word)
 

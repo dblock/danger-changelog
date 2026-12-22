@@ -105,6 +105,13 @@ Multiple inline issue or pull request links can precede a description, separated
 * [#1](https://github.com/owner/repo/pull/1): [#2](https://github.com/owner/repo/issues/2): Fix issue - [@contributor](https://github.com/contributor).
 ```
 
+✅ A security advisory link can be used in place of an issue or pull request link, or listed with one. The link text must be a GHSA or CVE identifier, and the link must be an `https` URL on `github.com`, `nvd.nist.gov` or `cve.org` that ends with such an identifier
+
+```markdown
+* [GHSA-65gq-6f99-pp43](https://github.com/ruby-grape/grape/security/advisories/GHSA-65gq-6f99-pp43): Fix issue - [@contributor](https://github.com/contributor).
+* [#1](https://github.com/ruby-grape/grape/pull/1), [CVE-2026-12345](https://nvd.nist.gov/vuln/detail/CVE-2026-12345): Fix issue - [@contributor](https://github.com/contributor).
+```
+
 ✅ Under each title, you can have changelog entries in the format: `* {optional link to GitHub pull request that must be followed by a colon} {a single sentence of text description} - {author github link}.`:
 
 ```markdown
@@ -138,7 +145,7 @@ Bot author names may end in a literal `[bot]` suffix, such as `github-actions[bo
 
 Definitions may appear before or after entries. Labels are case-insensitive and consecutive whitespace is collapsed; the first definition wins when a label is repeated. Angle-bracket destinations and optional titles are accepted, including an indented destination or title on the following line. Inline links and reference links can be mixed. Bot links can use a named reference such as `[@dependabot[bot]][bot]`.
 
-Undefined references are reported explicitly. Resolved destinations must satisfy the same GitHub URL rules as inline links. Reports show the original entry, not its expanded form. Reference expansion applies to PR and author links, not arbitrary references or inline-code examples inside the description.
+Advisory links can be references too, such as `* [GHSA-65gq-6f99-pp43]: ...`. Undefined references are reported explicitly. Resolved destinations must satisfy the same URL rules as inline links. Reports show the original entry, not its expanded form. Reference expansion applies to PR and author links, not arbitrary references or inline-code examples inside the description.
 
 ❌ When a description starts with a cased letter, that letter must be uppercase
 

@@ -6,7 +6,7 @@ module Danger
       LABEL = /(?:\\.|[^\[\]\\\n])/
       TITLE = /(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\))/
       DEFINITION = /^ {0,3}\[(?<label>#{LABEL}+)\]:[ \t]*(?:\r?\n[ \t]*)?(?:<(?<angle>[^<>\n]+)>|(?<url>\S+?))(?:(?:[ \t]+|[ \t]*\r?\n[ \t]+)#{TITLE})?[ \t]*\r?$/
-      PR_REFERENCE = /\A(?<prefix>\*\s)(?<link>\[\#\d+\](?:\[#{LABEL}*\])?)(?=[:\s])/
+      PR_REFERENCE = /\A(?<prefix>\*\s)(?<link>\[(?:\#\d+|#{ChangelogEntryLine::ADVISORY_ID})\](?:\[#{LABEL}*\])?)(?=[:\s])/
       AUTHOR_REFERENCE = /(?<prefix> - )(?<link>\[@#{ChangelogEntryLine::AUTHOR_NAME}\](?:\[#{LABEL}*\])?)(?<suffix>\.?[ \t]*\r?\n?)\z/
       LINK = /\A\[(?<text>.+?)\](?:\[(?<label>#{LABEL}*)\])?\z/
 

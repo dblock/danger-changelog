@@ -54,6 +54,32 @@ describe Danger::Changelog::ChangelogEntryLine do
       it_behaves_like 'valid changelog entry line', '* [#1](https://github.com/dblock/danger-changelog/pull/1): Valid with PR link - [@dblock](https://github.com/dblock).'
     end
 
+    context 'with security advisory links' do
+      [
+        '[GHSA-65gq-6f99-pp43](https://github.com/ruby-grape/grape/security/advisories/GHSA-65gq-6f99-pp43)',
+        '[GHSA-65gq-6f99-pp43](https://github.com/advisories/GHSA-65gq-6f99-pp43)',
+        '[CVE-2026-12345](https://nvd.nist.gov/vuln/detail/CVE-2026-12345)',
+        '[CVE-2026-12345](https://www.cve.org/CVERecord?id=CVE-2026-12345)',
+        '[#1](https://github.com/ruby-grape/grape/pull/1), [GHSA-65gq-6f99-pp43](https://github.com/ruby-grape/grape/security/advisories/GHSA-65gq-6f99-pp43)',
+        '[GHSA-65gq-6f99-pp43](https://github.com/ruby-grape/grape/security/advisories/GHSA-65gq-6f99-pp43): [CVE-2026-12345](https://nvd.nist.gov/vuln/detail/CVE-2026-12345)'
+      ].each do |links|
+        it_behaves_like 'valid changelog entry line', "* #{links}: Fix issue - [@dblock](https://github.com/dblock)."
+      end
+
+      it_behaves_like 'invalid changelog entry line', '* [GHSA-65gq-6f99-pp43](https://github.com/ruby-grape/grape/security/advisories/GHSA-65gq-6f99-pp43) Fix issue - [@dblock](https://github.com/dblock).'
+      it_behaves_like 'invalid changelog entry line', '* [GHSA-65gq-6f99-pp43](https://github.com/ruby-grape/grape/security/advisories/GHSA-65gq-6f99-pp43): Fix issue. - [@dblock](https://github.com/dblock).'
+      it_behaves_like 'invalid changelog entry line', '* [GHSA-65gq-6f99-pp43](https://example.com/GHSA-65gq-6f99-pp43): Fix issue - [@dblock](https://github.com/dblock).'
+      it_behaves_like 'invalid changelog entry line', '* [GHSA-65gq-6f99-pp43](http://github.com/advisories/GHSA-65gq-6f99-pp43): Fix issue - [@dblock](https://github.com/dblock).'
+      it_behaves_like 'invalid changelog entry line', '* [GHSA-65gq-6f99-pp43](https://github.com/ruby-grape/grape/pull/1): Fix issue - [@dblock](https://github.com/dblock).'
+      it_behaves_like 'invalid changelog entry line', '* [advisory](https://github.com/advisories/GHSA-65gq-6f99-pp43): Fix issue - [@dblock](https://github.com/dblock).'
+
+      it 'reports a missing colon' do
+        entry = described_class.new("* [GHSA-65gq-6f99-pp43](https://github.com/ruby-grape/grape/security/advisories/GHSA-65gq-6f99-pp43) Fix issue - [@dblock](https://github.com/dblock).\n")
+        expect(entry.valid?).to be false
+        expect(entry.validation_result.errors).to include('is missing a colon after the pull request link')
+      end
+    end
+
     context 'with multiple request links' do
       it_behaves_like 'valid changelog entry line', '* [#2285](https://github.com/ruby-grape/grape/pull/2285), [#2287](https://github.com/ruby-grape/grape/pull/2287): Added :evaluate_given to declared(params) - [@zysend](https://github.com/zysend).'
       it_behaves_like 'valid changelog entry line', '* [#1589](https://github.com/ruby-grape/grape/pull/1589): [#726](https://github.com/ruby-grape/grape/issues/726): Use default_format when Content-type is missing - [@inclooder](https://github.com/inclooder).'

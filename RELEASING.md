@@ -11,7 +11,7 @@ git checkout master
 git pull --ff-only origin master
 ```
 
-Follow [Semantic Versioning](https://semver.org/); during 0.x development, increment the minor version for breaking changes and describe them explicitly. Ensure `lib/changelog/gem_version.rb` matches the upcoming CHANGELOG.md section. Date that section (`YYYY-MM-DD`), remove the contribution placeholder and extra blank lines within the release list, and review compatibility changes.
+Follow [Semantic Versioning](https://semver.org/); increment the major version for breaking changes and describe them explicitly. Ensure `lib/changelog/gem_version.rb` matches the upcoming CHANGELOG.md section. Date that section (`YYYY-MM-DD`), remove the contribution placeholder and extra blank lines within the release list, and review compatibility changes.
 
 Run the full validation once immediately before committing and push directly on master, without a release-preparation PR:
 

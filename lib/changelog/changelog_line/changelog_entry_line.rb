@@ -7,8 +7,14 @@ module Danger
       AUTHOR_NAME = /[\w-]+(?:\[bot\])?/
       AUTHOR_LINK = %r{\[@#{AUTHOR_NAME}\]\(https://(?:github\.com/.*#{AUTHOR_NAME}|gitlab\.com/#{AUTHOR_NAME})\)}
       REQUEST_URL = %r{(?:github\.com/[^\s)]+?\d+|gitlab\.com/[^\s)]+/-/merge_requests/\d+)}
+      ADVISORY_ID = /(?:GHSA(?:-[0-9a-z]{4}){3}|CVE-\d{4}-\d{4,})/
+      ADVISORY_URL = %r{(?:github\.com|nvd\.nist\.gov|(?:www\.)?cve\.org)/[^\s)]*#{ADVISORY_ID}}
+      ADVISORY_LINK = %r{\[#{ADVISORY_ID}\]\(https://#{ADVISORY_URL}/?\)}
       PR_LINK = %r{\[\#\d+\]\(https?://#{REQUEST_URL}/?\)}
-      REQUEST_LINKS = %r{\[\#\d+\]\(https://#{REQUEST_URL}\)(?:[,:] \[\#\d+\]\(https://#{REQUEST_URL}\))*}
+      # A link that can precede a description: an issue, a pull or merge request, or a security advisory.
+      LEADING_LINK = Regexp.union(PR_LINK, ADVISORY_LINK)
+      REQUEST_LINK = Regexp.union(%r{\[\#\d+\]\(https://#{REQUEST_URL}\)}, ADVISORY_LINK)
+      REQUEST_LINKS = /#{REQUEST_LINK}(?:[,:] #{REQUEST_LINK})*/
       DESCRIPTION_START = /[`\p{Lu}\p{Lt}\p{Lo}\p{Lm}\p{So}]/
 
       def valid?
@@ -24,7 +30,7 @@ module Danger
 
         validation_result.error! 'does not start with a star' unless ChangelogEntryLine.starts_with_star?(line)
         validation_result.error! 'does not include a pull request link' unless ChangelogEntryLine.with_pr_link?(line)
-        validation_result.error! 'is missing a colon after the pull request link' if ChangelogEntryLine.with_pr_link?(line) && !/#{PR_LINK}:/.match?(line)
+        validation_result.error! 'is missing a colon after the pull request link' if ChangelogEntryLine.with_pr_link?(line) && !/#{LEADING_LINK}:/.match?(line)
         validation_result.error! 'does not have a description' unless ChangelogEntryLine.with_changelog_description?(line)
         validation_result.error! 'does not include an author link' unless ChangelogEntryLine.with_author_link?(line)
         validation_result.error! 'has an extra trailing space' if ChangelogEntryLine.ends_with_space?(line)
@@ -78,9 +84,9 @@ module Danger
         false
       end
 
-      # checks whether line contains a MARKDOWN  link to a PR
+      # checks whether line contains a MARKDOWN  link to a PR or a security advisory
       def self.with_pr_link?(line)
-        return true if PR_LINK.match?(line)
+        return true if LEADING_LINK.match?(line)
 
         false
       end
