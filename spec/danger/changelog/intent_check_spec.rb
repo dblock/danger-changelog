@@ -52,6 +52,10 @@ describe Danger::Changelog::IntentCheck do
     )
   end
 
+  it 'checks descriptions after security advisory links' do
+    expect(failures('* [GHSA-65gq-6f99-pp43](https://github.com/advisories/GHSA-65gq-6f99-pp43): Fixed issue')).to eq([])
+  end
+
   it 'skips the configured placeholder but reports unknown and lowercase words' do
     expect(failures('* Your contribution here.')).to eq([])
     expect(failures('* Misc changes').first.last).to include('allowed intent word')
