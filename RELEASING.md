@@ -1,58 +1,35 @@
 # Releasing Danger-Changelog
 
-This workflow follows [Danger-Toc](https://github.com/dblock/danger-toc/blob/master/RELEASING.md) and [CanonicalEmails](https://github.com/dblock/canonical-emails/blob/master/RELEASING.md). Publishing requires repository push access and RubyGems ownership with MFA enabled. Never commit credentials or OTP codes.
+Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release/tree/v0.11.0) and the manual [Release workflow](.github/workflows/release.yml). Merges do not publish. Every dispatch performs a real release unless it is a dry run. Bundler's local `rake release` tasks are disabled.
 
-## Prepare
+## One-Time Setup
 
-Start from clean, current master using Ruby 3.1 or newer, compatible with the resolved ActiveSupport version:
+Create a GitHub environment named `release` in this repository. Restrict deployment to `master`.
 
-```sh
-git checkout master
-git pull --ff-only origin master
-```
+On [RubyGems](https://rubygems.org/gems/danger-changelog/trusted_publishers), add a trusted publisher with repository owner `dblock`, repository name `danger-changelog`, workflow filename `release.yml`, and environment `release`. Set the workflow repository owner to `dblock` and name to `ruby-gem-release`, because publication uses its reusable workflow. No stored API key or OTP is needed.
 
-Follow [Semantic Versioning](https://semver.org/); increment the major version for breaking changes and describe them explicitly. Ensure `lib/changelog/gem_version.rb` matches the upcoming CHANGELOG.md section. Date that section (`YYYY-MM-DD`), remove the contribution placeholder and extra blank lines within the release list, and review compatibility changes.
+Branch rules must allow the workflow to push the release and next-version commits to `master` and to create tags.
 
-Run the full validation once immediately before committing and push directly on master, without a release-preparation PR:
+Verify the setup without releasing:
 
 ```sh
-bundle exec rake spec
-git add CHANGELOG.md lib/changelog/gem_version.rb
-git commit -m "Prepare release VERSION"
-git push origin master
+gh workflow run release.yml --ref master -f dry-run=true
 ```
 
-Use the intended version in place of VERSION throughout this guide. Confirm the release commit's full Ruby/ActiveSupport matrix and lint CI pass. Build and inspect the package from the clean release commit:
+## Release
+
+Follow [Semantic Versioning](https://semver.org/); increment the major version for breaking changes and describe them explicitly. Ensure that `lib/changelog/gem_version.rb` and the `(Next)` section of [CHANGELOG](CHANGELOG.md) name the intended version, and that CI passes on `master`. Do not merge while a release runs.
 
 ```sh
-bundle exec rake build
-tar -xOf pkg/danger-changelog-VERSION.gem data.tar.gz | tar -tzf -
+gh workflow run release.yml --ref master
 ```
 
-The package should contain library files and published documentation, not specs, credentials, or local artifacts.
+To release a different version, add `-f version=VERSION`.
 
-## Publish and Verify
+The workflow dates the changelog section, runs `bundle exec rake spec`, publishes to RubyGems, pushes the release commit and `vVERSION` tag, creates the GitHub Release with the gem attached, and starts the next patch version.
 
-Ask the maintainer for a fresh RubyGems OTP immediately before publishing, entering it when prompted. Never store it in files or commit it:
+## Verify and Recover
 
-```sh
-gem push pkg/danger-changelog-VERSION.gem
-curl --fail --silent --show-error https://rubygems.org/api/v2/rubygems/danger-changelog/versions/VERSION.json
-```
+Verify the published RubyGems version, the tag and GitHub Release, and the next development version on `master`.
 
-Verify the exact version using the API; remote gem listings may lag. If upload fails or its result is unclear, check publication state before retrying the existing package. Never overwrite a published version.
-
-After successful publication, create and push an annotated tag. Never move an existing pushed tag:
-
-```sh
-git tag -a vVERSION -m "Version VERSION"
-git push origin vVERSION
-git ls-remote --tags origin 'vVERSION*'
-gh release create vVERSION --verify-tag --title VERSION --notes-file RELEASE_NOTES
-```
-
-RELEASE_NOTES should contain only that version's changelog entries, not the entire changelog. Verify the published gem version, tag commit, and GitHub release before continuing. A GitHub release does not publish to RubyGems.
-
-## Next Development Version
-
-Increment the patch version in `lib/changelog/gem_version.rb` and prepend a matching `(Next)` changelog section containing `* Your contribution here.`. Run `bundle exec rake spec`, commit, and push directly to master without a PR or new tag. Leave master clean and ready for development. Do not merge or publish unless requested.
+Do not rerun a failed publication without checking RubyGems and GitHub first, and never move a pushed tag. Follow the [recovery instructions](https://github.com/dblock/ruby-gem-release/blob/v0.11.0/RELEASING.md#verify-and-recover) to complete only the missing steps.

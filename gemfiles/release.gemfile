@@ -1,0 +1,5 @@
+# Used only by the release workflow. ruby-gem-release requires Ruby 3.3 or newer.
+eval_gemfile '../Gemfile'
+
+gem 'commonmarker', '~> 2.10', require: false
+gem 'ruby-gem-release', '0.11.0', require: false
