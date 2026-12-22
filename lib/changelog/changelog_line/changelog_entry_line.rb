@@ -16,6 +16,9 @@ module Danger
       REQUEST_LINK = Regexp.union(%r{\[\#\d+\]\(https://#{REQUEST_URL}\)}, ADVISORY_LINK)
       REQUEST_LINKS = /#{REQUEST_LINK}(?:[,:] #{REQUEST_LINK})*/
       DESCRIPTION_START = /[`\p{Lu}\p{Lt}\p{Lo}\p{Lm}\p{So}]/
+      LEADING_LINKS = /\A\*\s#{REQUEST_LINKS}: /
+      NUMBERED_LINK = %r{\[\#(?<text>\d+)\]\(https://[^\s)]+?/(?<url>\d+)/?\)}
+      TRAILING_AUTHOR = %r{ - \[@(?<text>#{AUTHOR_NAME})\]\(https://[^\s)]*/(?<url>#{AUTHOR_NAME})/?\)\.$}
 
       def valid?
         return validation_result.valid? if validation_result
@@ -25,8 +28,11 @@ module Danger
         validation_result.error! 'too many parenthesis' unless balanced?(line)
         return false if validation_result.invalid?
 
-        return true if line =~ /^\*\s#{DESCRIPTION_START}(?:.*[^.,])? - #{AUTHOR_LINK}.$/
-        return true if line =~ /^\*\s#{REQUEST_LINKS}: #{DESCRIPTION_START}(?:.*[^.,])? - #{AUTHOR_LINK}.$/
+        if line =~ /^\*\s#{DESCRIPTION_START}(?:.*[^.,])? - #{AUTHOR_LINK}.$/ ||
+           line =~ /^\*\s#{REQUEST_LINKS}: #{DESCRIPTION_START}(?:.*[^.,])? - #{AUTHOR_LINK}.$/
+          check_links if config.check_links
+          return validation_result.valid?
+        end
 
         validation_result.error! 'does not start with a star' unless ChangelogEntryLine.starts_with_star?(line)
         validation_result.error! 'does not include a pull request link' unless ChangelogEntryLine.with_pr_link?(line)
@@ -103,6 +109,22 @@ module Danger
         return true if line =~ %r{\[@#{AUTHOR_NAME}\]\(https?://(?:github\.com/.*#{AUTHOR_NAME}|gitlab\.com/#{AUTHOR_NAME})/?\)}
 
         false
+      end
+
+      private
+
+      # Compares the text of the leading and author links with what their URLs point to.
+      # Links inside the description are prose and are left alone.
+      def check_links
+        line[LEADING_LINKS].to_s.scan(NUMBERED_LINK) do |text, url|
+          validation_result.error! "links ##{text} to ##{url}" unless text == url
+        end
+
+        author = TRAILING_AUTHOR.match(line)
+        return unless author
+
+        text, url = author.values_at(:text, :url).map { |name| name.delete_suffix('[bot]') }
+        validation_result.error! "links @#{text} to #{url}" unless text.casecmp?(url)
       end
     end
   end

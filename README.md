@@ -20,6 +20,7 @@ A plugin for [danger.systems](https://danger.systems) that obsessive-compulsivel
   - [changelog.unreleased_heading](#changelogunreleased_heading)
   - [changelog.only_added](#changelogonly_added)
   - [changelog.check_intent and changelog.intent_words](#changelogcheck_intent-and-changelogintent_words)
+  - [changelog.check_links](#changelogcheck_links)
   - [Conditional reminders](#conditional-reminders)
 - [Checks](#checks)
   - [changelog.check!](#changelogcheck)
@@ -173,6 +174,18 @@ The default verb families are **Add, Allow, Change, Clarify, Deprecate, Disable,
 
 `intent_words` replaces the entire dictionary and must be a nonempty array of single words. Custom words are accepted exactly as listed, without automatic inflection; known forms still belong to their built-in verb family for consistency checks. Matching is case-sensitive, supports Unicode letters, and checks the first word after an optional PR reference or inline link. Setting a dictionary alone does not enable the rule. Projects with non-English prose, emoji-first entries, or inline-code-first descriptions should leave it disabled or adopt a compatible custom word list. Existing format validation remains independent; a custom dictionary does not relax capitalization rules.
 
+### changelog.check_links
+
+By default, a link whose text doesn't match its URL is reported, such as `[#17](https://github.com/owner/repo/pull/18)` or `[@antondomashnev](https://github.com/antondmashnev)`. Numbers must match exactly, and author names are compared ignoring case and any `[bot]` suffix. Only the links before the description and the author link are checked. Security advisory links are not compared, because a CVE is often linked to its GHSA page. Nothing is requested over the network, so a matching link to a page that doesn't exist is still accepted.
+
+```ruby
+changelog.check_links = false
+changelog.check!
+changelog.check!(check_links: false)
+```
+
+This rule is enabled by default, applies to the Intridea format, and follows `only_added`. When upgrading from 0.x, existing entries with mismatched links are reported: fix them, set `only_added = true` to check only added lines, or set `check_links = false`.
+
 ### Conditional reminders
 
 By default, only `README.md` is ignored. To skip reminders when all added or modified files are documentation at the repository root, use an anchored pattern. Subdirectory files still require a changelog update.
@@ -202,7 +215,7 @@ The label example uses the GitHub plugin; adapt the condition to your provider. 
 
 ## Checks
 
-All checks accept the same configuration keywords: `filename`, `format`, `placeholder_line`, `ignore_files`, `strict_semver`, `unreleased_labels`, `unreleased_heading`, `only_added`, `check_intent`, and `intent_words`. Each uses only the relevant settings.
+All checks accept the same configuration keywords: `filename`, `format`, `placeholder_line`, `ignore_files`, `strict_semver`, `unreleased_labels`, `unreleased_heading`, `only_added`, `check_intent`, `intent_words`, and `check_links`. Each uses only the relevant settings.
 
 ### changelog.check!
 

@@ -2,11 +2,11 @@ require 'spec_helper'
 require 'tempfile'
 
 describe Danger::Changelog::Parsers::IntrideaFormat do
-  def parse(markdown)
+  def parse(markdown, **options)
     Tempfile.create(['changelog-references', '.md']) do |file|
       file.write(markdown)
       file.flush
-      config = Danger::Changelog.config.with(placeholder_line: nil)
+      config = Danger::Changelog.config.with(placeholder_line: nil, **options)
       result = Danger::Changelog::ChangelogFile.new(file.path, parser: config.parser)
       result.parse
       result
@@ -19,6 +19,12 @@ describe Danger::Changelog::Parsers::IntrideaFormat do
   it 'accepts shortcut PR and author references defined after entries' do
     result = parse("* [#1]: Fix issue - [@dblock].\n\n[#1]: #{pr_url}\n[@dblock]: #{author_url}\n")
     expect(result.good?).to be true
+  end
+
+  it 'checks the links that references resolve to' do
+    entry = "* [#2]: Fix issue - [@dblock].\n"
+    result = parse("#{entry}\n[#2]: #{pr_url}\n[@dblock]: #{author_url}\n", check_links: true)
+    expect(result.bad_lines).to eq([[entry, 'links #2 to #1']])
   end
 
   it 'accepts security advisory references' do

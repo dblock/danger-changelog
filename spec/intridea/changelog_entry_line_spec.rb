@@ -80,6 +80,46 @@ describe Danger::Changelog::ChangelogEntryLine do
       end
     end
 
+    context 'with check_links' do
+      def entry(line)
+        described_class.new("#{line}\n", config: Danger::Changelog.config.with(check_links: true))
+      end
+
+      [
+        '* [#1](https://github.com/o/r/pull/1): Fix - [@dblock](https://github.com/dblock).',
+        '* [#1](https://github.com/o/r/pull/1), [CVE-2026-12345](https://github.com/advisories/GHSA-65gq-6f99-pp43): Fix - [@dblock](https://github.com/dblock).',
+        '* Fix, see [#2](https://github.com/o/r/pull/3) and [@other](https://github.com/else) - [@dblock](https://github.com/dblock).',
+        '* Fix - [@DBlock](https://github.com/dblock).',
+        '* Fix - [@dependabot[bot]](https://github.com/apps/dependabot).',
+        '* Fix - [@github-actions[bot]](https://github.com/github-actions[bot]).'
+      ].each do |line|
+        it "accepts #{line}" do
+          expect(entry(line).valid?).to be true
+        end
+      end
+
+      it 'reports each leading link with a different number' do
+        line = entry('* [#1](https://github.com/o/r/pull/2), [#3](https://github.com/o/r/pull/4): Fix - [@dblock](https://github.com/dblock).')
+        expect(line.valid?).to be false
+        expect(line.validation_result.errors).to eq(['links #1 to #2', 'links #3 to #4'])
+      end
+
+      it 'reports an author linked to another profile' do
+        line = entry('* Fix - [@antondomashnev](https://github.com/antondmashnev).')
+        expect(line.valid?).to be false
+        expect(line.validation_result.errors).to eq(['links @antondomashnev to antondmashnev'])
+      end
+
+      it 'is enabled by default' do
+        expect(described_class.new("* [#1](https://github.com/o/r/pull/2): Fix - [@dblock](https://github.com/dblock).\n").valid?).to be false
+      end
+
+      it 'can be disabled' do
+        config = Danger::Changelog.config.with(check_links: false)
+        expect(described_class.new("* [#1](https://github.com/o/r/pull/2): Fix - [@dblock](https://github.com/dblock).\n", config: config).valid?).to be true
+      end
+    end
+
     context 'with multiple request links' do
       it_behaves_like 'valid changelog entry line', '* [#2285](https://github.com/ruby-grape/grape/pull/2285), [#2287](https://github.com/ruby-grape/grape/pull/2287): Added :evaluate_given to declared(params) - [@zysend](https://github.com/zysend).'
       it_behaves_like 'valid changelog entry line', '* [#1589](https://github.com/ruby-grape/grape/pull/1589): [#726](https://github.com/ruby-grape/grape/issues/726): Use default_format when Content-type is missing - [@inclooder](https://github.com/inclooder).'
