@@ -21,4 +21,4 @@ Update README.md and format documentation for public behavior, keep the README T
 
 ## Git and releases
 
-Use feature branches and one commit per PR. Amend updates with `--force-with-lease`, never force-push master. Leave issues open for their implementation PRs to close on merge. Do not merge or publish without explicit authorization. Follow RELEASING.md for authorized releases and next-version preparation directly on master. Never commit credentials or OTP codes.
+Use feature branches and one commit per PR. Amend updates with `--force-with-lease`, never force-push master. Leave issues open for their implementation PRs to close on merge. Do not merge or publish without explicit authorization. Releases run only through the Release workflow, which pushes the release and next-version commits to master; follow RELEASING.md, and dispatch it only when authorized. Never commit credentials or OTP codes.

@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Optional release version overriding the checked-in version.
+        type: string
+        required: false
+      dry-run:
+        description: Check release prerequisites without releasing.
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    uses: dblock/ruby-gem-release/.github/workflows/release.yml@b085cb35e82fd208f2bd4b0da33bed5cac80769b # v0.11.0
+    with:
+      ruby-version: '3.4'
+      gemfile: gemfiles/release.gemfile
+      test: bundle exec rake spec
+      version: ${{ inputs.version }}
+      dry-run: ${{ inputs.dry-run }}
