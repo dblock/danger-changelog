@@ -6,6 +6,7 @@
 * [#87](https://github.com/dblock/danger-changelog/pull/87): Upgraded actions/checkout to v7.0.1 - [@dblock](https://github.com/dblock).
 * [#88](https://github.com/dblock/danger-changelog/pull/88): Upgraded numbata/danger-pr-comment workflows to v0.2.0 - [@dblock](https://github.com/dblock).
 * [#90](https://github.com/dblock/danger-changelog/pull/90): Accept GHSA and CVE security advisory links in place of issue or pull request links - [@dblock](https://github.com/dblock).
+* [#91](https://github.com/dblock/danger-changelog/pull/91): Report link text which doesn't match its URL by default, a breaking change that `check_links = false` turns off - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 0.10.1 (2026-10-23)
@@ -57,7 +58,7 @@
 * [#47](https://github.com/dblock/danger-changelog/pull/47): Configure `Config#placeholder_line` at plugin level - [@dblock](https://github.com/dblock).
 * [#47](https://github.com/dblock/danger-changelog/pull/47): Deprecate `Danger::Changelog.configure` - [@dblock](https://github.com/dblock).
 * [#48](https://github.com/dblock/danger-changelog/pull/48): Deprecate `check` in favor of `check!` and configure `format` separately - [@dblock](https://github.com/dblock).
-* [#49](https://github.com/dblock/danger-changelog/pull/48): Added `Config#ignore_files` with filename and regex support - [@dblock](https://github.com/dblock).
+* [#49](https://github.com/dblock/danger-changelog/pull/49): Added `Config#ignore_files` with filename and regex support - [@dblock](https://github.com/dblock).
 
 ### 0.5.0 (2019/05/31)
 

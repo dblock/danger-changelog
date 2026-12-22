@@ -13,7 +13,8 @@ module Danger
         only_added: false,
         unreleased_heading: /(?:\(Next\)|\[Unreleased\])/i,
         check_intent: false,
-        intent_words: IntentCheck::DEFAULT_WORDS
+        intent_words: IntentCheck::DEFAULT_WORDS,
+        check_links: true
       }.freeze
       ATTRIBUTES = DEFAULTS.keys.freeze
       DELEGATORS = (ATTRIBUTES + ATTRIBUTES.map { |name| :"#{name}=" }).freeze
@@ -27,7 +28,8 @@ module Danger
         only_added: ->(value) { [true, false].include?(value) },
         unreleased_heading: ->(value) { value.nil? || value.is_a?(Regexp) },
         check_intent: ->(value) { [true, false].include?(value) },
-        intent_words: ->(value) { value.is_a?(Array) && !value.empty? && value.all? { |word| word.is_a?(String) && /\A\p{L}+\z/.match?(word) } }
+        intent_words: ->(value) { value.is_a?(Array) && !value.empty? && value.all? { |word| word.is_a?(String) && /\A\p{L}+\z/.match?(word) } },
+        check_links: ->(value) { [true, false].include?(value) }
       }.freeze
 
       attr_reader(*ATTRIBUTES)
