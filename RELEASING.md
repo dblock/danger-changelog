@@ -1,6 +1,6 @@
 # Releasing Danger-Changelog
 
-Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release/tree/v0.11.0) and the manual [Release workflow](.github/workflows/release.yml). Merges do not publish. Every dispatch performs a real release unless it is a dry run. Bundler's local `rake release` tasks are disabled.
+Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release/tree/v0.12.0) and the manual [Release workflow](.github/workflows/release.yml). Merges do not publish. Every dispatch performs a real release unless it is a dry run. Bundler's local `rake release` tasks are disabled.
 
 ## One-Time Setup
 
@@ -32,4 +32,4 @@ The workflow dates the changelog section, runs `bundle exec rake spec`, publishe
 
 Verify the published RubyGems version, the tag and GitHub Release, and the next development version on `master`.
 
-Do not rerun a failed publication without checking RubyGems and GitHub first, and never move a pushed tag. Follow the [recovery instructions](https://github.com/dblock/ruby-gem-release/blob/v0.11.0/RELEASING.md#verify-and-recover) to complete only the missing steps.
+Do not rerun a failed publication without checking RubyGems and GitHub first, and never move a pushed tag. Follow the [recovery instructions](https://github.com/dblock/ruby-gem-release/blob/v0.12.0/RELEASING.md#verify-and-recover) to complete only the missing steps.
