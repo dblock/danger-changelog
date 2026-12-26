@@ -2,6 +2,7 @@
 
 ### 1.0.1 (Next)
 
+* [#98](https://github.com/dblock/danger-changelog/pull/98): Upgraded ruby-gem-release to 0.12.0 - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ### 1.0.0 (2026-12-22)
