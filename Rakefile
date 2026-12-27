@@ -29,7 +29,7 @@ task :spec_docs do
   sh 'bundle exec ruby -rlogger -S danger plugins lint'
 end
 
-# ruby-gem-release is only in gemfiles/release.gemfile.
+# ruby-gem-release is only in gemfiles/release/Gemfile.
 if Gem.loaded_specs.key?('ruby-gem-release')
   require 'ruby-gem-release/workflow/ruby_gem'
   require 'ruby-gem-release/changelog'
